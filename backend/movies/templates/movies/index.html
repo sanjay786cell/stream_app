@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Movie Stream</title>
+
+    <style>
+        body {
+            background: #141414;
+            color: white;
+            font-family: Arial;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, 250px);
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .card {
+            background: #222;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        video {
+            width: 100%;
+            border-radius: 8px;
+        }
+    </style>
+    <link rel="manifest" href="/static/manifest.json">
+    <meta name="theme-color" content="#141414">
+</head>
+
+<body>
+
+<h1>🎬 My Media Library</h1>
+
+<h2>Movies</h2>
+<div class="grid" id="movies"></div>
+
+<h2>TV Shows</h2>
+<div class="grid" id="tvshows"></div>
+
+<script>
+// MOVIES
+fetch("/movies/")
+.then(res => res.json())
+.then(data => {
+    const container = document.getElementById("movies");
+
+    data.forEach(movie => {
+        container.innerHTML += `
+            <div class="card">
+                <a href="/movie/${movie.id}/">
+                    <h4>${movie.title}</h4>
+                </a>
+            </div>
+        `;
+    });
+});
+
+
+// TV SHOWS
+fetch("/tvshows/")
+.then(res => res.json())
+.then(data => {
+    const container = document.getElementById("tvshows");
+
+    data.forEach(show => {
+        container.innerHTML += `
+            <div class="card">
+                <a href="/show/${show.id}/">
+                    <h4>📺 ${show.name}</h4>
+                </a>
+            </div>
+        `;
+    });
+});
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/static/sw.js")
+    .then(() => console.log("SW registered"));
+}
+</script>
+
+</body>
+</html>

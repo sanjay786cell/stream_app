@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ movie.title }}</title>
+
+    <style>
+        body {
+            background: #141414;
+            color: white;
+            font-family: Arial;
+            text-align: center;
+        }
+
+        video {
+            width: 80%;
+            margin-top: 20px;
+            border-radius: 10px;
+        }
+
+        a {
+            color: #00d4ff;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>{{ movie.title }}</h2>
+
+<video controls autoplay>
+    <source src="/stream/{{ movie.id }}/">
+</video>
+
+<br><br>
+<a href="/">⬅ Back to Movies</a>
+
+</body>
+</html>

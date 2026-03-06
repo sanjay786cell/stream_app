@@ -1,0 +1,21 @@
+version: "3.9"
+
+services:
+
+  web:
+    build: .
+    container_name: media_web
+    volumes:
+      - /mnt/hdd/Videos:/mnt/hdd/Videos
+    expose:
+      - "8000"
+
+  nginx:
+    image: nginx:latest
+    container_name: media_nginx
+    ports:
+      - "8000:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - web

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<body style="background:#141414;color:white;font-family:Arial">
+
+<h2>{{ show.name }}</h2>
+
+<div id="episodes"></div>
+
+<script>
+fetch("/episodes/{{ show.id }}/")
+.then(res => res.json())
+.then(data => {
+
+    const container = document.getElementById("episodes");
+
+    data.forEach(ep => {
+        container.innerHTML += `
+            <div>
+                <a href="/stream/${ep.id}/">
+                    Season ${ep.season} Episode ${ep.episode_number} - ${ep.title}
+                </a>
+            </div>
+        `;
+    });
+});
+</script>
+
+</body>
+</html>
